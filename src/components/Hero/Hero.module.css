@@ -1,0 +1,362 @@
+.apple-display {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.apple-monitor {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  padding: 3px;
+  border-radius: 30px;
+  background: linear-gradient(
+    180deg,
+    #d9d9d9 0%,
+    #bdbdbd 30%,
+    #8e8e8e 100%
+  );
+  box-shadow:
+    0 40px 100px rgba(0,0,0,.45),
+    inset 0 1px 1px rgba(255,255,255,.8);
+}
+
+.apple-screen {
+  overflow: hidden;
+  border-radius: 27px;
+  background: #000;
+}
+
+.apple-screen video{
+  width:100%;
+  display:block;
+  aspect-ratio:16/9;
+  object-fit:cover;
+}
+
+.apple-camera{
+  position:absolute;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#444;
+  z-index:5;
+}
+
+.apple-reflection{
+  position:absolute;
+  inset:0;
+  border-radius:30px;
+  background:linear-gradient(
+      120deg,
+      rgba(255,255,255,.28),
+      transparent 28%
+  );
+  pointer-events:none;
+}
+.apple-stand {
+  width: 24px;
+  height: 90px;
+  margin-top: -2px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(
+    to bottom,
+    #d9d9d9,
+    #9f9f9f
+  );
+}
+
+.apple-base {
+  width: 180px;
+  height: 14px;
+  margin-top: -2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #8d8d8d,
+    #d7d7d7,
+    #8d8d8d
+  );
+}
+/* ---------- Hero Mockup ---------- */
+
+.mockupWrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  perspective: 1800px;
+}
+
+.glow {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(239,68,68,.22), transparent 70%);
+  filter: blur(80px);
+  z-index: 0;
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+
+  border-radius: 28px;
+  overflow: hidden;
+
+  background: #111;
+  border: 1px solid rgba(255,255,255,.08);
+
+  transform:
+    perspective(1800px)
+    rotateY(-10deg)
+    rotateX(4deg);
+
+  box-shadow:
+    0 25px 50px rgba(0,0,0,.20),
+    0 80px 140px rgba(0,0,0,.35),
+    0 140px 260px rgba(0,0,0,.45);
+
+  transition: transform .45s ease;
+}
+
+.screen:hover {
+  transform:
+    perspective(1800px)
+    rotateY(-7deg)
+    rotateX(2deg)
+    scale(1.02);
+}
+
+.screen::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background:linear-gradient(
+      115deg,
+      rgba(255,255,255,.10) 0%,
+      transparent 18%,
+      transparent 70%,
+      rgba(255,255,255,.04) 100%
+  );
+
+  pointer-events:none;
+}
+.floating{
+    animation: floatScreen 6s ease-in-out infinite;
+}
+
+@keyframes floatScreen{
+
+    0%{
+        transform:
+        perspective(1800px)
+        rotateY(-10deg)
+        rotateX(4deg)
+        translateY(0px);
+    }
+
+    50%{
+        transform:
+        perspective(1800px)
+        rotateY(-10deg)
+        rotateX(4deg)
+        translateY(-12px);
+    }
+
+    100%{
+        transform:
+        perspective(1800px)
+        rotateY(-10deg)
+        rotateX(4deg)
+        translateY(0px);
+    }
+
+}.video{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+}
+@keyframes glowPulse{
+  0%{
+    transform:scale(.95);
+    opacity:.55;
+  }
+
+  50%{
+    transform:scale(1.08);
+    opacity:1;
+  }
+
+  100%{
+    transform:scale(.95);
+    opacity:.55;
+  }
+}.floatingBadge{
+    position:absolute;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:14px 18px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.10);
+
+    backdrop-filter:blur(18px);
+
+    color:white;
+
+    font-size:14px;
+    font-weight:600;
+
+    z-index:5;
+
+    box-shadow:
+      0 20px 60px rgba(0,0,0,.25);
+
+    animation:badgeFloat 5s ease-in-out infinite;
+}
+
+.badgeIcon{
+    width:42px;
+    height:42px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+
+    font-weight:bold;
+}
+
+@keyframes badgeFloat{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+.showreelBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(5, 5, 7, 0.8);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.showreelDialog {
+  position: relative;
+  width: min(1100px, 100%);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: clamp(1rem, 2vw, 1.75rem);
+  background: rgba(18, 18, 20, 0.72);
+  box-shadow: 0 2rem 7rem rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.showreelVideo {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 3rem);
+  aspect-ratio: 16 / 9;
+  background: #000;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.showreelClose,
+.showreelMute {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  background: rgba(9, 9, 11, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.showreelClose:hover,
+.showreelMute:hover {
+  background: rgba(220, 38, 38, 0.9);
+}
+
+.showreelClose:focus-visible,
+.showreelMute:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.showreelClose {
+  top: 1rem;
+  right: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.showreelMute {
+  right: 1rem;
+  bottom: 1rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .showreelBackdrop {
+    padding: 0.75rem;
+  }
+
+  .showreelVideo {
+    max-height: calc(100vh - 1.5rem);
+  }
+
+  .showreelClose {
+    top: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .showreelMute {
+    right: 0.65rem;
+    bottom: 0.65rem;
+  }
+}

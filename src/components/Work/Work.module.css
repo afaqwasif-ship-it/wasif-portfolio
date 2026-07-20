@@ -1,0 +1,126 @@
+.work {
+  padding: clamp(7rem, 14vw, 12rem) 0;
+  color: #fff;
+  background:
+    radial-gradient(circle at 72% 36%, rgba(239, 68, 68, 0.08), transparent 28%),
+    #09090b;
+}
+
+.container {
+  width: min(1800px, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.label {
+  color: #ef4444;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.counter {
+  color: #71717a;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+
+.projectVideo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-bottom: clamp(2.5rem, 6vw, 5.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
+  background: #080808;
+  box-shadow:
+    0 2rem 5rem rgba(0, 0, 0, 0.35),
+    0 5rem 12rem rgba(0, 0, 0, 0.45);
+}
+
+.projectVideo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projectVideo::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 38%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.56), transparent);
+}
+
+.projectInfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.7fr);
+  gap: clamp(2rem, 8vw, 8rem);
+  align-items: start;
+}
+
+.projectInfo h2 {
+  max-width: 13ch;
+  margin: 0 0 1.75rem;
+  font-size: clamp(3rem, 6.6vw, 7.25rem);
+  font-weight: 750;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  color: #f87171;
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.description {
+  max-width: 34rem;
+  margin: 0;
+  color: #a1a1aa;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.8;
+}
+
+.left,
+.right {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .work {
+    padding: 6.5rem 0;
+  }
+
+  .container {
+    width: min(calc(100% - 2rem), 1800px);
+  }
+
+  .projectInfo {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .projectInfo h2 {
+    max-width: 11ch;
+    font-size: clamp(2.75rem, 13vw, 4.75rem);
+  }
+}

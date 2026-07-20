@@ -1,0 +1,22 @@
+.cursor {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ff3b30;
+
+  left: 0;
+  top: 0;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+
+  z-index: 99999;
+
+  will-change: transform;
+
+  box-shadow:
+    0 0 12px rgba(255, 59, 48, 0.6),
+    0 0 40px rgba(255, 59, 48, 0.25);
+}
